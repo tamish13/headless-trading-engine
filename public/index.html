@@ -1,0 +1,34 @@
+
+  <!DOCTYPE html>
+   <html>
+       <head>
+           <title>Headless Trading Engine</title>
+           <style>
+               body {
+                   font-family: monospace;
+               }
+           </style>
+       </head>
+       <body>
+           <h1>Market State</h1>
+           <pre id='market-state'></pre>
+           <h1>Account State</h1>
+           <pre id='account-state'></pre>
+
+           <script>
+               // Fetch market state and account state from API
+               fetch('/market-state')
+                   .then(response => response.json())
+                   .then(data => {
+                       document.getElementById('market-state').innerText = JSON.stringify(data, null, 2);
+                   });
+
+               fetch('/account-state')
+                   .then(response => response.json())
+                   .then(data => {
+                       document.getElementById('account-state').innerText = JSON.stringify(data, null, 2);
+                   });
+           </script>
+       </body>
+   </html>
+   
